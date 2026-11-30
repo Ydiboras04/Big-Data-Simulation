@@ -63,4 +63,4 @@ Réinitialisation complète
 docker exec kafka /opt/kafka/bin/kafka-topics.sh --delete --topic logs-web --bootstrap-server localhost:9092
 docker exec kafka /opt/kafka/bin/kafka-topics.sh --delete --topic logs-web-erreurs --bootstrap-server localhost:9092
 docker exec mongodb mongosh logsweb --eval "db.dropDatabase()"
-rm -rf checkpoint/app
+rm -rf app/checkpoint

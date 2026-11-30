@@ -88,9 +88,9 @@ chacune avec son propre checkpoint :
 
 | Requête | Entrée | Sortie | Mode | Checkpoint |
 |---|---|---|---|---|
-| valides | logs valides | MongoDB `logs` + `alertes` | append (foreachBatch) | `checkpoint/app/valides` |
-| fenêtres | agrégation 30 s | MongoDB `stats_fenetres` | update (foreachBatch) | `checkpoint/app/fenetres` |
-| invalides | logs rejetés | Kafka `logs-web-erreurs` + MongoDB `rejets` | append (foreachBatch) | `checkpoint/app/invalides` |
+| valides | logs valides | MongoDB `logs` + `alertes` | append (foreachBatch) | `app/checkpoint/valides` |
+| fenêtres | agrégation 30 s | MongoDB `stats_fenetres` | update (foreachBatch) | `app/checkpoint/fenetres` |
+| invalides | logs rejetés | Kafka `logs-web-erreurs` + MongoDB `rejets` | append (foreachBatch) | `app/checkpoint/invalides` |
 
 Étapes :
 1. **Parsing** : `from_json` avec un schéma explicite. On garde aussi la partition et l'offset

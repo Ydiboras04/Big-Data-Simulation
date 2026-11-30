@@ -82,8 +82,8 @@ docker exec kafka /opt/kafka/bin/kafka-topics.sh --create --topic logs-web-erreu
 
 ## Lancement
 
-Toutes les commandes se lancent **depuis la racine du dépôt**, car les checkpoints sont créés
-dans `checkpoint/app/`.
+Les commandes ci-dessous se lancent depuis la racine du dépôt. Les checkpoints Spark sont
+créés dans `app/checkpoint/`, quel que soit le dossier de lancement.
 
 ```bash
 # Terminal 1 : traitement Spark
@@ -125,7 +125,7 @@ lentes). Le tableau de bord affiche alors un bandeau rouge « Incident sur /paie
 | 7 | Agrégation | nombre de requêtes, erreurs, temps moyen et maximum par URL |
 | 8 | Fenêtre temporelle | fenêtres de 30 s sur l'heure de l'événement, watermark de 1 min |
 | 9 | Données incorrectes | colonne `motif`, DLQ Kafka et collection `rejets` |
-| 10 | Checkpoint | `checkpoint/app/{valides,fenetres,invalides}` |
+| 10 | Checkpoint | `app/checkpoint/{valides,fenetres,invalides}` |
 | 11 | Persistance | MongoDB `logsweb` (écriture idempotente) |
 | 12 | Tableau de bord | `dashboard_logs.py` |
 | 13 | Schéma d'architecture | ci-dessus |

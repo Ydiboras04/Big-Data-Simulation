@@ -12,6 +12,7 @@ Lancement (depuis la racine du dépôt) :
         app/spark_logs.py
 """
 
+import os
 from datetime import datetime, timezone
 
 from pymongo import MongoClient, ReplaceOne, UpdateOne
@@ -40,7 +41,9 @@ TOPIC_LOGS = "logs-web"
 TOPIC_DLQ = "logs-web-erreurs"
 MONGO_URI = "mongodb://localhost:27017"
 BASE = "logsweb"
-CHECKPOINT = "checkpoint/app"
+# Checkpoint rangé dans le dossier de l'app, quel que soit le dossier
+# depuis lequel on lance spark-submit.
+CHECKPOINT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checkpoint")
 
 SEUIL_LENTEUR_MS = 2000      # alerte "réponse lente"
 SEUIL_TAUX_ERREUR = 20.0     # alerte de fenêtre : % de réponses 5xx
