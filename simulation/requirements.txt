@@ -3,4 +3,3 @@ kafka-python
 pandas
 pymongo
 streamlit>=1.37
-streamlit>=1.37
