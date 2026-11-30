@@ -1,0 +1,11 @@
+capteur_id,zone,temperature,humidite
+1,Nord,24.5,65
+2,Sud,31.2,70
+3,Nord,26.1,63
+4,Est,35.7,74
+5,Sud,32.8,69
+6,Est,36.2,72
+7,Nord,25.4,64
+8,Sud,34.3,68
+9,Est,38.1,73
+10,Nord,27.0,62
