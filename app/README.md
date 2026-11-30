@@ -55,6 +55,7 @@ producer_logs.py ──JSON──► Kafka logs-web ──► Spark ──► va
 | `spark_logs.py` | Validation, alertes, agrégation sur fenêtres de 30 s, écriture MongoDB et DLQ (3 requêtes streaming, 3 checkpoints) |
 | `dashboard_logs.py` | Tableau de bord Streamlit, rafraîchi toutes les 2 s |
 | `commandes_kafka.txt` | Commandes Kafka et MongoDB (création, vérification, réinitialisation) |
+| `requirements.txt` | Dépendances Python |
 | `RAPPORT.md` | Rapport du projet (TP 15) |
 | `captures/` | Captures du tableau de bord pendant le test |
 
@@ -66,7 +67,7 @@ Prérequis : Python 3.10+, Java 17, Docker.
 # Depuis la racine du dépôt
 python -m venv .venv
 source .venv/bin/activate            # Windows : .venv\Scripts\activate
-pip install -r requirements.txt      # pyspark, kafka-python, pandas, pymongo, streamlit
+pip install -r app/requirements.txt   # pyspark, kafka-python, pandas, pymongo, streamlit
 
 # Kafka et MongoDB
 docker run -d --name kafka -p 9092:9092 apache/kafka:4.3.1

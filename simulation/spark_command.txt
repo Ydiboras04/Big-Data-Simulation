@@ -1,0 +1,19 @@
+Toutes les commandes se lancent depuis le dossier simulation/ :
+cd simulation
+
+Linux:
+
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.2.0 scripts/spark_streaming.py
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.2.0 scripts/spark_etats.py
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.2.0 scripts/speed_layer.py
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.2.0 scripts/spark_resilience.py
+
+
+Windows:
+
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.2.0 scripts/
+spark_streaming.py
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.2.0 scripts/
+spark_etats.py
+spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.2.0 scripts/
+speed_layer.py
