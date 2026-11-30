@@ -1,0 +1,4 @@
+spark traite les donnees
+kafka transporte les donnees
+spark et kafka travaillent ensemble
+spark est rapide
