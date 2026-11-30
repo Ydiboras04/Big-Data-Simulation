@@ -1,0 +1,66 @@
+LogWatch : commandes Kafka et MongoDB
+=====================================================
+
+Conteneurs
+----------
+docker start kafka mongodb
+docker ps
+
+(première fois)
+docker run -d --name kafka -p 9092:9092 apache/kafka:4.3.1
+docker run -d --name mongodb -p 27017:27017 mongo:8
+
+
+Création des topics
+-------------------
+# Topic principal : 3 partitions (clé = utilisateur)
+docker exec kafka /opt/kafka/bin/kafka-topics.sh \
+  --create --topic logs-web \
+  --bootstrap-server localhost:9092 \
+  --partitions 3 --replication-factor 1
+
+# Dead Letter Queue : messages rejetés par la validation
+docker exec kafka /opt/kafka/bin/kafka-topics.sh \
+  --create --topic logs-web-erreurs \
+  --bootstrap-server localhost:9092 \
+  --partitions 1 --replication-factor 1
+
+
+Vérifications
+-------------
+docker exec kafka /opt/kafka/bin/kafka-topics.sh --list --bootstrap-server localhost:9092
+
+docker exec kafka /opt/kafka/bin/kafka-topics.sh \
+  --describe --topic logs-web --bootstrap-server localhost:9092
+
+# Nombre de messages par partition (dernier offset)
+docker exec kafka /opt/kafka/bin/kafka-get-offsets.sh \
+  --bootstrap-server localhost:9092 --topic logs-web
+
+# Lire quelques logs bruts
+docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh \
+  --topic logs-web --bootstrap-server localhost:9092 \
+  --from-beginning --max-messages 5 --property print.key=true
+
+# Lire la Dead Letter Queue
+docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh \
+  --topic logs-web-erreurs --bootstrap-server localhost:9092 --from-beginning
+
+
+MongoDB
+-------
+docker exec -it mongodb mongosh logsweb
+
+db.logs.countDocuments()
+db.logs.find().limit(5)
+db.alertes.find().sort({timestamp: -1}).limit(5)
+db.rejets.aggregate([{$group: {_id: "$motif", n: {$sum: 1}}}])
+db.stats_fenetres.find({alerte: true})
+
+
+Réinitialisation complète
+-------------------------
+docker exec kafka /opt/kafka/bin/kafka-topics.sh --delete --topic logs-web --bootstrap-server localhost:9092
+docker exec kafka /opt/kafka/bin/kafka-topics.sh --delete --topic logs-web-erreurs --bootstrap-server localhost:9092
+docker exec mongodb mongosh logsweb --eval "db.dropDatabase()"
+rm -rf checkpoint/app
