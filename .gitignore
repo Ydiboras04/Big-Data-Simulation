@@ -4,3 +4,7 @@
 # Cache Python
 __pycache__/
 *.pyc
+
+# Fichiers générés par Spark (checkpoints de streaming, résultats Parquet)
+checkpoint/
+output/

@@ -1,4 +1,0 @@
-v1
-{"path":"file:///home/nomeny/Nomeny/Dev/bigdata-tp/simulation/output/resilience/part-00000-277310fe-c4f3-430c-8b26-48738c0c531a-c000.snappy.parquet","size":2085,"isDir":false,"modificationTime":1796029090988,"blockReplication":1,"blockSize":33554432,"action":"add"}
-{"path":"file:///home/nomeny/Nomeny/Dev/bigdata-tp/simulation/output/resilience/part-00001-ded3cc3f-42a5-4f6b-af74-a35578e64a03-c000.snappy.parquet","size":2073,"isDir":false,"modificationTime":1796029090988,"blockReplication":1,"blockSize":33554432,"action":"add"}
-{"path":"file:///home/nomeny/Nomeny/Dev/bigdata-tp/simulation/output/resilience/part-00002-7466f807-36c5-4d13-9368-ae3dee0ffa15-c000.snappy.parquet","size":1944,"isDir":false,"modificationTime":1796029090988,"blockReplication":1,"blockSize":33554432,"action":"add"}
